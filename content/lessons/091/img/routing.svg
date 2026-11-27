@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <rect width="1200" height="600" fill="#FFFFFF"/>
+  <text x="600" y="42" text-anchor="middle" font-size="30" font-weight="bold" fill="#0E1830">Xray: входы, правила, выходы</text>
+  <g font-size="16" fill="#0E1830" text-anchor="middle">
+    <rect x="40" y="110" width="220" height="80" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+    <text x="150" y="143">socks-in</text><text x="150" y="167">127.0.0.1:1080</text>
+    <rect x="40" y="230" width="220" height="80" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+    <text x="150" y="263">http-in</text><text x="150" y="287">127.0.0.1:8080</text>
+
+    <rect x="340" y="90" width="500" height="320" rx="10" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/>
+    <text x="590" y="120" font-size="19" font-weight="bold">routing: первое совпавшее правило</text>
+    <text x="360" y="160" text-anchor="start">1. domain full:ads.test  -> block</text>
+    <text x="360" y="195" text-anchor="start">2. domain full:intranet.test  -> direct</text>
+    <text x="360" y="230" text-anchor="start">3. ip 198.51.100.0/24  -> direct</text>
+    <text x="360" y="265" text-anchor="start">4. inboundTag http-in и port 8000-8999  -> block</text>
+    <text x="360" y="310" text-anchor="start" font-size="15">IPIfNonMatch: ничего не совпало, цель - домен:</text>
+    <text x="360" y="333" text-anchor="start" font-size="15">разрешить в IP и пройти правила ещё раз</text>
+    <text x="360" y="378" text-anchor="start" font-size="15">ни одно не подошло - выход по умолчанию (первый)</text>
+
+    <rect x="920" y="90" width="240" height="80" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+    <text x="1040" y="123">proxy (VLESS)</text><text x="1040" y="147">первый = по умолчанию</text>
+    <rect x="920" y="210" width="240" height="80" rx="10" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+    <text x="1040" y="243">direct (freedom)</text><text x="1040" y="267">напрямую в сеть</text>
+    <rect x="920" y="330" width="240" height="80" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+    <text x="1040" y="363">block (blackhole)</text><text x="1040" y="387">никуда</text>
+  </g>
+  <line x1="260" y1="150" x2="324" y2="190" stroke="#0E1830" stroke-width="3"/><path d="M338 198 L320 197 L329 182 z" fill="#0E1830"/>
+  <line x1="260" y1="270" x2="324" y2="250" stroke="#0E1830" stroke-width="3"/><path d="M338 246 L324 258 L320 242 z" fill="#0E1830"/>
+  <line x1="840" y1="250" x2="904" y2="250" stroke="#0E1830" stroke-width="3"/><path d="M918 250 L902 242 L902 258 z" fill="#0E1830"/>
+  <line x1="840" y1="200" x2="904" y2="140" stroke="#0E1830" stroke-width="3"/><path d="M916 129 L908 145 L898 134 z" fill="#0E1830"/>
+  <line x1="840" y1="300" x2="904" y2="360" stroke="#0E1830" stroke-width="3"/><path d="M916 371 L898 366 L908 355 z" fill="#0E1830"/>
+  <g font-size="16" fill="#0E1830">
+    <text x="40" y="470">Журнал доступа: [вход -&gt; выход] - сработало правило, [вход &gt;&gt; выход] - выход по умолчанию</text>
+    <text x="40" y="505">Правила по домену видят имя, только если его передала программа (socks5h, HTTP-прокси) или его нашёл sniffing</text>
+    <text x="40" y="540">freedom: входы VLESS/VMess/Trojan - не на частные адреса (finalRules); входы socks/http/tunnel - без запрета</text>
+  </g>
+</svg>
