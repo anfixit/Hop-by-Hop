@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640">
+<rect width="1200" height="640" fill="#FFFFFF"/>
+<text x="600" y="42" text-anchor="middle" font-size="30" font-weight="bold" fill="#0E1830">Пакет к опубликованному порту идёт мимо INPUT</text>
+<rect x="30" y="250" width="190" height="90" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+<text x="125.0" y="289.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">снаружи</text>
+<text x="125.0" y="313.0" text-anchor="middle" font-size="16" fill="#0E1830">порт 18080 машины</text>
+<rect x="290" y="230" width="230" height="130" rx="10" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/>
+<text x="405.0" y="277.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">PREROUTING (nat)</text>
+<text x="405.0" y="301.0" text-anchor="middle" font-size="16" fill="#0E1830">цепочка DOCKER:</text>
+<text x="405.0" y="325.0" text-anchor="middle" font-size="16" fill="#0E1830">DNAT на 172.17.0.2:80</text>
+<rect x="620" y="80" width="260" height="110" rx="10" fill="#E5E7EB" stroke="#64748B" stroke-width="2"/>
+<text x="750.0" y="117.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">INPUT</text>
+<text x="750.0" y="141.0" text-anchor="middle" font-size="16" fill="#0E1830">здесь правила ufw</text>
+<text x="750.0" y="165.0" text-anchor="middle" font-size="16" fill="#0E1830">(для самой машины)</text>
+<rect x="620" y="370" width="260" height="130" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+<text x="750.0" y="417.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">FORWARD</text>
+<text x="750.0" y="441.0" text-anchor="middle" font-size="16" fill="#0E1830">DOCKER-USER (твои правила)</text>
+<text x="750.0" y="465.0" text-anchor="middle" font-size="16" fill="#0E1830">DOCKER-FORWARD, DOCKER</text>
+<rect x="960" y="395" width="210" height="80" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+<text x="1065.0" y="429.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">контейнер</text>
+<text x="1065.0" y="453.0" text-anchor="middle" font-size="16" fill="#0E1830">172.17.0.2:80</text>
+<line x1="220" y1="295" x2="290" y2="295" stroke="#0E1830" stroke-width="2.5"/>
+<polygon points="290.0,295.0 276.0,288.0 276.0,302.0" fill="#0E1830"/>
+<line x1="520" y1="260" x2="620" y2="150" stroke="#94A3B8" stroke-width="2.5"/>
+<polygon points="620.0,150.0 605.4,155.7 615.8,165.1" fill="#94A3B8"/>
+<line x1="520" y1="330" x2="620" y2="430" stroke="#16A34A" stroke-width="2.5"/>
+<polygon points="620.0,430.0 615.1,415.2 605.2,425.1" fill="#16A34A"/>
+<line x1="880" y1="435" x2="960" y2="435" stroke="#16A34A" stroke-width="2.5"/>
+<polygon points="960.0,435.0 946.0,428.0 946.0,442.0" fill="#16A34A"/>
+<text x="480" y="200" text-anchor="middle" font-size="14" fill="#475569">пакет к самой машине</text>
+<text x="470" y="420" text-anchor="middle" font-size="14" fill="#16A34A">после DNAT - к контейнеру</text>
+<rect x="30" y="540" width="1140" height="80" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+<text x="600" y="572" text-anchor="middle" font-size="17" font-weight="bold" fill="#991B1B">ufw в INPUT не закрывает опубликованный порт (IPv4)</text>
+<text x="600" y="600" text-anchor="middle" font-size="15" fill="#0E1830">IPv4: свои правила в DOCKER-USER (порт до DNAT: --ctorigdstport); IPv6 через docker-proxy - в ip6tables INPUT</text>
+</svg>
