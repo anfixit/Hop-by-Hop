@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660">
+<rect width="1200" height="660" fill="#FFFFFF"/>
+<text x="600" y="42" text-anchor="middle" font-size="30" font-weight="bold" fill="#0E1830">Куда уходит вопрос DNS</text>
+<rect x="30" y="80" width="1140" height="72" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+<text x="150" y="124" text-anchor="middle" font-size="18" font-weight="bold" fill="#0E1830">curl socks5://</text>
+<text x="640" y="124" text-anchor="middle" font-size="16" fill="#0E1830">программа сама спрашивает DNS провайдера, прокси получает адрес</text>
+<text x="1085" y="124" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">утечка DNS</text>
+<rect x="30" y="168" width="1140" height="72" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+<text x="150" y="212" text-anchor="middle" font-size="18" font-weight="bold" fill="#0E1830">curl socks5h://</text>
+<text x="640" y="212" text-anchor="middle" font-size="16" fill="#0E1830">имя уходит в прокси, разрешает сервер прокси</text>
+<text x="1085" y="212" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">без утечки</text>
+<rect x="30" y="256" width="1140" height="72" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+<text x="150" y="300" text-anchor="middle" font-size="18" font-weight="bold" fill="#0E1830">tun + hijack-dns</text>
+<text x="640" y="300" text-anchor="middle" font-size="16" fill="#0E1830">запрос программы попадает в tun, sing-box спрашивает DNS через прокси (detour)</text>
+<text x="1085" y="300" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">без утечки</text>
+<rect x="30" y="344" width="1140" height="72" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+<text x="150" y="388" text-anchor="middle" font-size="18" font-weight="bold" fill="#0E1830">tun + FakeIP</text>
+<text x="640" y="388" text-anchor="middle" font-size="16" fill="#0E1830">программа получает адрес из 198.18.0.0/15, sing-box отдаёт прокси имя</text>
+<text x="1085" y="388" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">без утечки</text>
+<rect x="30" y="432" width="1140" height="72" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+<text x="150" y="476" text-anchor="middle" font-size="18" font-weight="bold" fill="#0E1830">IPv6 мимо tun</text>
+<text x="640" y="476" text-anchor="middle" font-size="16" fill="#0E1830">у tun нет IPv6, strict_route выключен: пакеты идут обычным путём</text>
+<text x="1085" y="476" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">утечка IPv6</text>
+<rect x="30" y="520" width="1140" height="72" rx="10" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.5"/>
+<text x="150" y="564" text-anchor="middle" font-size="18" font-weight="bold" fill="#0E1830">strict_route</text>
+<text x="640" y="564" text-anchor="middle" font-size="16" fill="#0E1830">сети, которые tun не обслуживает, недоступны</text>
+<text x="1085" y="564" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">нет соединения</text>
+<text x="600" y="638" text-anchor="middle" font-size="17" fill="#0E1830">Прокси защищает только то, что через него идёт: DNS и IPv6 должны идти через него или не идти никак</text>
+</svg>
