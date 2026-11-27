@@ -1,0 +1,130 @@
+id: 100
+title: "OpenWrt: dnsmasq, odhcpd, firewall4, hotplug"
+status: published
+summary: >
+  Службы роутера OpenWrt: dnsmasq (DHCP для IPv4 и DNS для LAN, пул start и
+  limit, постоянные аренды, имена .lan), odhcpd (RA, SLAAC, DHCPv6, ULA-префикс),
+  firewall4 (зоны, пересылки, правила и перенаправления в UCI, таблица nftables
+  inet fw4) и hotplug (скрипты по событиям интерфейсов). На практике - OpenWrt
+  25.12 и компьютер busybox в своей сети Docker: аренда и постоянный адрес,
+  префикс odhcpd, правило firewall4 и события ifup и ifdown.
+
+quiz:
+  - q: Какие две роли выполняет dnsmasq в OpenWrt?
+    options:
+      - Файервол и NAT для LAN
+      - DHCP IPv4 и DNS для LAN
+      - RA и DHCPv6 для IPv6
+      - Веб-интерфейс LuCI и SSH
+    answer: 1
+    explain: >
+      dnsmasq раздаёт адреса IPv4 и отвечает на DNS для локальной сети, пересылая
+      остальное вышестоящим серверам; IPv6 в LAN обслуживает odhcpd.
+
+  - q: Какой пул получился из start 100 и limit 150?
+    options:
+      - 192.168.1.100 - 192.168.1.150
+      - 192.168.1.1 - 192.168.1.150
+      - 192.168.1.150 - 192.168.1.250
+      - 192.168.1.100 - 192.168.1.249
+    answer: 3
+    explain: >
+      start - номер первого адреса, limit - сколько адресов: 150 штук от .100
+      заканчиваются на .249; это видно в строке dhcp-range.
+
+  - q: Как pc1 получил закреплённый адрес 192.168.1.50?
+    options:
+      - Секцией host в UCI с MAC
+      - Сам задал адрес в запросе DHCP
+      - Правилом firewall4 для зоны lan
+      - Перезапуском pc1
+    answer: 0
+    explain: >
+      Секция host с MAC, именем и адресом превратилась в строку dhcp-host
+      конфигурации dnsmasq.
+
+  - q: Откуда odhcpd взял префикс IPv6 в опыте?
+    options:
+      - Получил от провайдера
+      - Сгенерировал случайно при каждом RA
+      - Из ULA-префикса роутера
+      - Из сети Docker
+    answer: 2
+    explain: >
+      Провайдера у контейнера нет; netifd выдал br-lan кусок /60 собственного
+      ULA-префикса (случайный /48 из fd00::/8), и odhcpd объявляет в RA его
+      первую /64.
+
+  - q: Что такое зона в firewall4?
+    options:
+      - Отдельная таблица nftables
+      - Группа интерфейсов и политик
+      - Диапазон портов для проброса
+      - Подсеть, выдаваемая по DHCP
+    answer: 1
+    explain: >
+      Зона объединяет интерфейсы и задаёт политики input, output и forward; fw4
+      строит для неё свои цепочки, например input_lan.
+
+  - q: Что делает команда fw4 reload после правки /etc/config/firewall?
+    options:
+      - Пересобирает таблицу inet fw4
+      - Перезагружает весь роутер сразу
+      - Перечитывает только зону wan
+      - Сохраняет правила в файл UCI
+    answer: 0
+    explain: >
+      fw4 строит правила nftables из модели UCI; в опыте новое правило появилось
+      в цепочке input_lan.
+
+  - q: Какую переменную получает скрипт в /etc/hotplug.d/iface/ при подъёме интерфейса?
+    options:
+      - EVENT=start
+      - STATE=up
+      - ACTION=ifup
+      - IFACE=up
+    answer: 2
+    explain: >
+      netifd передаёт скрипту ACTION (ifup, ifdown, ifupdate и другие),
+      INTERFACE и DEVICE; в опыте скрипт записал ifdown lan и ifup lan.
+
+  - q: Зачем dnsmasq флаг localservice?
+    options:
+      - Чтобы быстрее отвечать на DNS
+      - Чтобы раздавать имена в .lan
+      - Чтобы включить DHCP на LAN
+      - Чтобы не быть открытым DNS
+    answer: 3
+    explain: >
+      С ним dnsmasq отвечает только клиентам из подключённых сетей; открытый
+      DNS используют в атаках усиления.
+
+open_questions:
+  - q: Как настройки в /etc/config/dhcp доходят до dnsmasq и что показал опыт с постоянной арендой?
+    reference: >
+      dnsmasq не читает UCI сам: скрипт запуска переводит /etc/config/dhcp в его
+      конфигурацию /var/etc/dnsmasq.conf.*. start и limit превратились в строку
+      dhcp-range, а добавленная секция host с MAC-адресом pc1 после uci commit и
+      reload_config - в строку dhcp-host, и при следующем запросе pc1 получил
+      закреплённый адрес. Имя, которое клиент сообщил, dnsmasq запоминает и
+      отвечает на имя.lan.
+    key_points:
+      - скрипт запуска переводит UCI
+      - dhcp-range из start и limit
+      - секция host - dhcp-host
+      - имена .lan
+
+  - q: Как устроен firewall4 и какие его настройки защищают роутер со стороны интернета?
+    reference: >
+      В /etc/config/firewall описана модель: зоны (группы интерфейсов с
+      политиками input, output, forward), пересылки между зонами, правила и
+      перенаправления; fw4 сам читает её и строит таблицу nftables inet fw4 с
+      цепочками для каждой зоны. По умолчанию wan отклоняет входящие (кроме
+      служебных исключений вроде ping и продления DHCP) и отбрасывает пересылку, lan -> wan разрешено с маскарадингом. Открывают wan только
+      осознанно: каждое правило ACCEPT из wan и каждый проброс порта делают
+      службу доступной всему интернету.
+    key_points:
+      - зоны с политиками
+      - fw4 читает UCI и строит inet fw4
+      - wan: input REJECT, forward DROP
+      - проброс порта открывает службу

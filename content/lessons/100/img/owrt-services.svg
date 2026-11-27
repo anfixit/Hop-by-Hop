@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640">
+<rect width="1200" height="640" fill="#FFFFFF"/>
+<text x="600" y="42" text-anchor="middle" font-size="30" font-weight="bold" fill="#0E1830">Службы роутера OpenWrt</text>
+<rect x="30" y="80" width="350" height="150" rx="10" fill="#F3F4F6" stroke="#64748B" stroke-width="2"/>
+<text x="205.0" y="125.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">/etc/config (UCI)</text>
+<text x="205.0" y="149.0" text-anchor="middle" font-size="16" fill="#0E1830">dhcp: dnsmasq, lan, host</text>
+<text x="205.0" y="173.0" text-anchor="middle" font-size="16" fill="#0E1830">dhcp: ra, dhcpv6 (odhcpd)</text>
+<text x="205.0" y="197.0" text-anchor="middle" font-size="16" fill="#0E1830">firewall: zone, forwarding, rule, redirect</text>
+<rect x="470" y="80" width="320" height="70" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+<text x="630.0" y="109.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">dnsmasq</text>
+<text x="630.0" y="133.0" text-anchor="middle" font-size="16" fill="#0E1830">DHCP IPv4 и DNS: имя.lan</text>
+<rect x="470" y="165" width="320" height="70" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+<text x="630.0" y="194.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">odhcpd</text>
+<text x="630.0" y="218.0" text-anchor="middle" font-size="16" fill="#0E1830">RA (SLAAC) и DHCPv6</text>
+<rect x="470" y="250" width="320" height="70" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+<text x="630.0" y="279.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">firewall4 (fw4)</text>
+<text x="630.0" y="303.0" text-anchor="middle" font-size="16" fill="#0E1830">таблица nftables inet fw4</text>
+<rect x="870" y="80" width="300" height="240" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+<text x="1020.0" y="158.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">зоны firewall4</text>
+<text x="1020.0" y="182.0" text-anchor="middle" font-size="16" fill="#0E1830">lan: input, forward ACCEPT</text>
+<text x="1020.0" y="206.0" text-anchor="middle" font-size="16" fill="#0E1830">wan: input REJECT,</text>
+<text x="1020.0" y="230.0" text-anchor="middle" font-size="16" fill="#0E1830">forward DROP, masq</text>
+<text x="1020.0" y="254.0" text-anchor="middle" font-size="16" fill="#0E1830">пересылка lan -> wan</text>
+<line x1="380" y1="155" x2="470" y2="115" stroke="#64748B" stroke-width="2.5"/>
+<line x1="380" y1="170" x2="470" y2="200" stroke="#64748B" stroke-width="2.5"/>
+<line x1="380" y1="200" x2="470" y2="285" stroke="#64748B" stroke-width="2.5"/>
+<line x1="790" y1="285" x2="870" y2="230" stroke="#64748B" stroke-width="2.5"/>
+<text x="425" y="335" text-anchor="middle" font-size="13" fill="#475569">dnsmasq - через скрипт запуска,</text><text x="425" y="352" text-anchor="middle" font-size="13" fill="#475569">odhcpd и fw4 читают UCI сами</text>
+<rect x="30" y="360" width="350" height="120" rx="10" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/>
+<text x="205.0" y="390.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">hotplug</text>
+<text x="205.0" y="414.0" text-anchor="middle" font-size="16" fill="#0E1830">iface - от netifd,</text>
+<text x="205.0" y="438.0" text-anchor="middle" font-size="16" fill="#0E1830">net, usb - от procd;</text>
+<text x="205.0" y="462.0" text-anchor="middle" font-size="16" fill="#0E1830">hotplug-call, /etc/hotplug.d</text>
+<rect x="470" y="380" width="320" height="80" rx="10" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="630.0" y="414.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">netifd</text>
+<text x="630.0" y="438.0" text-anchor="middle" font-size="16" fill="#0E1830">ifup / ifdown -> hotplug-call</text>
+<line x1="470" y1="420" x2="380" y2="420" stroke="#64748B" stroke-width="2.5"/>
+<polygon points="380,420 394,413 394,427" fill="#64748B"/>
+<rect x="30" y="530" width="1140" height="80" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+<text x="600" y="562" text-anchor="middle" font-size="17" font-weight="bold" fill="#991B1B">Каждая служба - только своей стороне</text>
+<text x="600" y="590" text-anchor="middle" font-size="15" fill="#0E1830">wan закрыт для входящих; DNS только для LAN (localservice); rebind_protection; проброс порта - служба для всего интернета</text>
+</svg>
