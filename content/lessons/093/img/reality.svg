@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620">
+  <rect width="1200" height="620" fill="#FFFFFF"/>
+  <text x="600" y="42" text-anchor="middle" font-size="30" font-weight="bold" fill="#0E1830">Как сервер REALITY отличает своих от чужих</text>
+  <g font-size="16" fill="#0E1830" text-anchor="middle">
+    <rect x="40" y="90" width="300" height="140" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+    <text x="190" y="120" font-weight="bold">ClientHello</text>
+    <text x="190" y="148">SNI: www.target.test</text>
+    <text x="190" y="172">key_share: эфемерный ключ</text>
+    <text x="190" y="196">session_id: 32 байта</text>
+    <text x="190" y="218" font-size="14">(метка или случайные байты)</text>
+    <rect x="450" y="90" width="300" height="140" rx="10" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/>
+    <text x="600" y="120" font-weight="bold">сервер REALITY</text>
+    <text x="600" y="148">TLS 1.3, SNI из serverNames,</text>
+    <text x="600" y="172">есть X25519MLKEM768?</text>
+    <text x="600" y="196">секрет X25519, расшифровать</text>
+    <text x="600" y="218">session_id: shortId верен?</text>
+  </g>
+  <line x1="340" y1="160" x2="434" y2="160" stroke="#0E1830" stroke-width="3"/><path d="M450 160 L434 152 L434 168 z" fill="#0E1830"/>
+  <g font-size="16" fill="#0E1830" text-anchor="middle">
+    <rect x="860" y="70" width="300" height="110" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+    <text x="1010" y="100" font-weight="bold">да: свой клиент</text>
+    <text x="1010" y="126">по образцу ответа сайта ведёт</text>
+    <text x="1010" y="150">TLS 1.3 сам, внутри - VLESS</text>
+    <rect x="860" y="210" width="300" height="110" rx="10" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+    <text x="1010" y="240" font-weight="bold">нет: посторонний</text>
+    <text x="1010" y="266">байты пересылаются к</text>
+    <text x="1010" y="290">настоящему целевому сайту</text>
+  </g>
+  <line x1="750" y1="140" x2="844" y2="125" stroke="#16A34A" stroke-width="3"/><path d="M860 123 L843 117 L846 133 z" fill="#16A34A"/>
+  <line x1="750" y1="180" x2="844" y2="255" stroke="#64748B" stroke-width="3"/><path d="M857 265 L840 262 L850 249 z" fill="#64748B"/>
+  <rect x="860" y="350" width="300" height="80" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="2"/>
+  <text x="1010" y="382" text-anchor="middle" font-size="16" fill="#0E1830">www.target.test: настоящий</text>
+  <text x="1010" y="406" text-anchor="middle" font-size="16" fill="#0E1830">сертификат и страницы</text>
+  <line x1="1010" y1="320" x2="1010" y2="334" stroke="#64748B" stroke-width="3"/><path d="M1010 348 L1002 332 L1018 332 z" fill="#64748B"/>
+  <g font-size="17" fill="#0E1830">
+    <text x="40" y="300">privateKey - только на сервере</text>
+    <text x="40" y="330">password (открытый ключ), UUID, shortId - у своих</text>
+    <text x="40" y="360">fingerprint (uTLS) с ключом X25519MLKEM768</text>
+    <text x="40" y="390">целевой сайт: TLS 1.3 (и HTTP/2)</text>
+  </g>
+  <rect x="40" y="470" width="1120" height="110" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="600" y="505" text-anchor="middle" font-size="18" font-weight="bold" fill="#991B1B">Снаружи оба случая выглядят одинаково</text>
+  <text x="600" y="535" text-anchor="middle" font-size="16" fill="#0E1830">SNI целевого сайта, браузерный ClientHello, 32 байта session_id;</text>
+  <text x="600" y="560" text-anchor="middle" font-size="16" fill="#0E1830">прочитать метку может только сервер, сделать - любой с открытым ключом и shortId</text>
+</svg>
