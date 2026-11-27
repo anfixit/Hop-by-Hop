@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <rect width="1200" height="600" fill="#FFFFFF"/>
+  <text x="600" y="42" text-anchor="middle" font-size="30" font-weight="bold" fill="#0E1830">Начало соединения: VMess, Trojan, VLESS</text>
+  <g font-size="16" fill="#0E1830">
+    <text x="40" y="100" font-size="20" font-weight="bold">VMess: свой шифр с первого байта</text>
+    <rect x="40" y="115" width="1120" height="50" fill="#FEF9C3" stroke="#CA8A04"/>
+    <text x="600" y="146" text-anchor="middle">зашифрованный заголовок (UUID-аутентификация, адрес, заполнение) + данные: для наблюдателя случайные байты</text>
+
+    <text x="40" y="215" font-size="20" font-weight="bold">Trojan: настоящий TLS снаружи</text>
+    <rect x="40" y="230" width="300" height="50" fill="#DBEAFE" stroke="#2563EB"/>
+    <text x="190" y="261" text-anchor="middle">TLS ClientHello (SNI домена)</text>
+    <rect x="340" y="230" width="820" height="50" fill="#DCFCE7" stroke="#16A34A"/>
+    <text x="750" y="261" text-anchor="middle">после рукопожатия, внутри TLS: hex(SHA-224(пароль)), CRLF, команда, адрес, порт, CRLF, данные</text>
+    <text x="40" y="305" font-size="15">чужим (без пароля) сервер показывает запасной сайт</text>
+
+    <text x="40" y="355" font-size="20" font-weight="bold">VLESS: минимальный заголовок, шифрует внешний слой</text>
+    <rect x="40" y="370" width="80" height="50" fill="#FEE2E2" stroke="#DC2626"/><text x="80" y="401" text-anchor="middle">00</text>
+    <rect x="120" y="370" width="300" height="50" fill="#FEE2E2" stroke="#DC2626"/><text x="270" y="401" text-anchor="middle">UUID, 16 байт</text>
+    <rect x="420" y="370" width="150" height="50" fill="#FEE2E2" stroke="#DC2626"/><text x="495" y="393" text-anchor="middle">дополнения</text><text x="495" y="412" text-anchor="middle" font-size="13">(flow)</text>
+    <rect x="570" y="370" width="110" height="50" fill="#FEE2E2" stroke="#DC2626"/><text x="625" y="401" text-anchor="middle">команда</text>
+    <rect x="680" y="370" width="90" height="50" fill="#FEE2E2" stroke="#DC2626"/><text x="725" y="401" text-anchor="middle">порт</text>
+    <rect x="770" y="370" width="170" height="50" fill="#FEE2E2" stroke="#DC2626"/><text x="855" y="401" text-anchor="middle">тип и адрес</text>
+    <rect x="940" y="370" width="220" height="50" fill="#FEE2E2" stroke="#DC2626"/><text x="1050" y="401" text-anchor="middle">данные</text>
+    <text x="40" y="445" font-size="15">без TLS или REALITY всё это видно открытым текстом (в опыте - UUID, адрес и GET)</text>
+  </g>
+  <rect x="40" y="480" width="1120" height="90" rx="10" fill="#F1F5F9" stroke="#64748B"/>
+  <text x="600" y="512" text-anchor="middle" font-size="17" fill="#0E1830">Xray 26: VMess помечен устаревшим (нет прямой секретности), Trojan - нет Flow;</text>
+  <text x="600" y="540" text-anchor="middle" font-size="17" fill="#0E1830">так пишет предупреждение Xray; VLESS Encryption - отдельное шифрование на замену VMess</text>
+</svg>
