@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560">
+  <rect width="1200" height="560" fill="#FFFFFF"/>
+  <text x="600" y="42" text-anchor="middle" font-size="30" font-weight="bold" fill="#0E1830">Поток Shadowsocks AEAD (от клиента к серверу)</text>
+  <g font-size="16" fill="#0E1830" text-anchor="middle">
+    <rect x="40" y="90" width="200" height="70" fill="#E2E8F0" stroke="#64748B"/><text x="140" y="120">соль</text><text x="140" y="142">длиной с ключ (32)</text>
+    <rect x="240" y="90" width="170" height="70" fill="#DCFCE7" stroke="#16A34A"/><text x="325" y="120">длина куска</text><text x="325" y="142">2 байта</text>
+    <rect x="410" y="90" width="90" height="70" fill="#FEF9C3" stroke="#CA8A04"/><text x="455" y="130">код 16</text>
+    <rect x="500" y="90" width="320" height="70" fill="#DCFCE7" stroke="#16A34A"/><text x="660" y="120">данные: адрес назначения,</text><text x="660" y="142">потом поток приложения</text>
+    <rect x="820" y="90" width="90" height="70" fill="#FEF9C3" stroke="#CA8A04"/><text x="865" y="130">код 16</text>
+    <rect x="910" y="90" width="250" height="70" fill="#F1F5F9" stroke="#64748B"/><text x="1035" y="130">следующие куски...</text>
+  </g>
+  <g font-size="17" fill="#0E1830">
+    <text x="40" y="220">подключ = HKDF(общий ключ, соль): у каждого соединения свой</text>
+    <text x="40" y="250">одноразовое число = счётчик операций: растёт два раза на кусок, по сети не передаётся</text>
+    <text x="40" y="280">наблюдатель видит адрес сервера, а в данных - случайные байты: ни заголовков, ни имени сайта</text>
+  </g>
+  <rect x="40" y="320" width="540" height="200" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="310" y="352" text-anchor="middle" font-size="19" font-weight="bold" fill="#991B1B">Слабые места</text>
+  <g font-size="16" fill="#0E1830">
+    <text x="60" y="385">- повтор записанного начала соединения</text>
+    <text x="60" y="412">- реакция сервера на чужие данные (зондирование)</text>
+    <text x="60" y="439">- поток похож на случайный (урок 88)</text>
+    <text x="60" y="466">- ключ из пароля (классический формат)</text>
+    <text x="60" y="493">- нет прямой секретности</text>
+  </g>
+  <rect x="620" y="320" width="540" height="200" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+  <text x="890" y="352" text-anchor="middle" font-size="19" font-weight="bold" fill="#166534">Shadowsocks 2022 (SIP022)</text>
+  <g font-size="16" fill="#0E1830">
+    <text x="640" y="385">- случайный ключ точной длины, BLAKE3</text>
+    <text x="640" y="412">- метка времени (допуск 30 с), соли хранятся 60 с</text>
+    <text x="640" y="439">- ответ содержит соль запроса</text>
+    <text x="640" y="466">- заполнение в первом запросе</text>
+    <text x="640" y="493">- прямой секретности по-прежнему нет</text>
+  </g>
+</svg>
