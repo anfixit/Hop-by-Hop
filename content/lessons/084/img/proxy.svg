@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <rect width="1200" height="700" fill="#FFFFFF"/>
+  <text x="600" y="42" text-anchor="middle" font-size="30" font-weight="bold" fill="#0E1830">Прямой прокси, CONNECT и обратный прокси</text>
+
+  <text x="40" y="100" font-size="21" font-weight="bold" fill="#0E1830">1. Прямой прокси (от имени клиента)</text>
+  <rect x="40" y="120" width="200" height="70" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+  <text x="140" y="152" text-anchor="middle" font-size="19" fill="#0E1830">Клиент</text>
+  <text x="140" y="176" text-anchor="middle" font-size="14" fill="#0E1830">знает о прокси</text>
+  <rect x="500" y="120" width="200" height="70" rx="10" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/>
+  <text x="600" y="152" text-anchor="middle" font-size="19" fill="#0E1830">Прокси</text>
+  <text x="600" y="176" text-anchor="middle" font-size="14" fill="#0E1830">правила, кеш, журнал</text>
+  <rect x="960" y="120" width="200" height="70" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+  <text x="1060" y="152" text-anchor="middle" font-size="19" fill="#0E1830">Сервер</text>
+  <text x="1060" y="176" text-anchor="middle" font-size="14" fill="#0E1830">видит адрес прокси</text>
+  <line x1="240" y1="155" x2="484" y2="155" stroke="#0E1830" stroke-width="3"/><path d="M500 155 L484 147 L484 163 z" fill="#0E1830"/>
+  <line x1="700" y1="155" x2="944" y2="155" stroke="#0E1830" stroke-width="3"/><path d="M960 155 L944 147 L944 163 z" fill="#0E1830"/>
+  <text x="370" y="143" text-anchor="middle" font-size="15" fill="#0E1830">GET http://site/</text>
+  <text x="830" y="143" text-anchor="middle" font-size="15" fill="#0E1830">GET / + Via</text>
+
+  <text x="40" y="285" font-size="21" font-weight="bold" fill="#0E1830">2. HTTPS через прокси: CONNECT</text>
+  <rect x="40" y="305" width="200" height="70" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+  <text x="140" y="346" text-anchor="middle" font-size="19" fill="#0E1830">Клиент</text>
+  <rect x="500" y="305" width="200" height="70" rx="10" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/>
+  <text x="600" y="337" text-anchor="middle" font-size="19" fill="#0E1830">Прокси</text>
+  <text x="600" y="361" text-anchor="middle" font-size="14" fill="#0E1830">видит имя, порт, ClientHello</text>
+  <rect x="960" y="305" width="200" height="70" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+  <text x="1060" y="346" text-anchor="middle" font-size="19" fill="#0E1830">Сервер</text>
+  <line x1="240" y1="325" x2="484" y2="325" stroke="#0E1830" stroke-width="3"/><path d="M500 325 L484 317 L484 333 z" fill="#0E1830"/>
+  <text x="370" y="314" text-anchor="middle" font-size="15" fill="#0E1830">CONNECT site:443</text>
+  <line x1="700" y1="325" x2="944" y2="325" stroke="#0E1830" stroke-width="3"/><path d="M960 325 L944 317 L944 333 z" fill="#0E1830"/>
+  <text x="830" y="314" text-anchor="middle" font-size="15" fill="#0E1830">TCP к site:443</text>
+  <rect x="240" y="388" width="720" height="34" rx="17" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+  <text x="600" y="411" text-anchor="middle" font-size="16" fill="#166534">туннель: TLS идёт напрямую между клиентом и сервером, прокси пересылает байты</text>
+
+  <text x="40" y="490" font-size="21" font-weight="bold" fill="#0E1830">3. Обратный прокси (от имени сервера)</text>
+  <rect x="40" y="510" width="200" height="70" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+  <text x="140" y="542" text-anchor="middle" font-size="19" fill="#0E1830">Клиент</text>
+  <text x="140" y="566" text-anchor="middle" font-size="14" fill="#0E1830">думает, что это сайт</text>
+  <rect x="500" y="510" width="200" height="70" rx="10" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/>
+  <text x="600" y="542" text-anchor="middle" font-size="19" fill="#0E1830">Обратный прокси</text>
+  <text x="600" y="566" text-anchor="middle" font-size="14" fill="#0E1830">сертификат, балансировка</text>
+  <rect x="960" y="490" width="200" height="50" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+  <text x="1060" y="521" text-anchor="middle" font-size="17" fill="#0E1830">Бэкенд 1</text>
+  <rect x="960" y="555" width="200" height="50" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+  <text x="1060" y="586" text-anchor="middle" font-size="17" fill="#0E1830">Бэкенд 2</text>
+  <line x1="240" y1="545" x2="484" y2="545" stroke="#0E1830" stroke-width="3"/><path d="M500 545 L484 537 L484 553 z" fill="#0E1830"/>
+  <text x="370" y="533" text-anchor="middle" font-size="15" fill="#0E1830">HTTPS</text>
+  <line x1="700" y1="530" x2="944" y2="515" stroke="#0E1830" stroke-width="3"/><path d="M960 514 L943 507 L944 523 z" fill="#0E1830"/>
+  <line x1="700" y1="560" x2="944" y2="579" stroke="#0E1830" stroke-width="3"/><path d="M960 580 L945 571 L943 587 z" fill="#0E1830"/>
+  <text x="830" y="625" text-anchor="middle" font-size="15" fill="#0E1830">HTTP + X-Forwarded-For: адрес клиента</text>
+  <text x="600" y="675" text-anchor="middle" font-size="17" fill="#991B1B">Прокси, открытый всем, работает на чужих от вашего адреса: ограничивайте клиентов и порты</text>
+</svg>
