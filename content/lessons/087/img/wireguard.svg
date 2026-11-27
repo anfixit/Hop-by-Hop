@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <rect width="1200" height="600" fill="#FFFFFF"/>
+  <text x="600" y="42" text-anchor="middle" font-size="30" font-weight="bold" fill="#0E1830">Как WireGuard обрабатывает пакет</text>
+  <text x="40" y="95" font-size="22" font-weight="bold" fill="#0E1830">Отправка</text>
+  <g font-size="16" fill="#0E1830" text-anchor="middle">
+    <rect x="40" y="115" width="230" height="80" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+    <text x="155" y="148">пакет в wg0</text><text x="155" y="172">к 10.8.0.1</text>
+    <rect x="330" y="115" width="250" height="80" rx="10" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/>
+    <text x="455" y="148">чей адрес в allowed-ips?</text><text x="455" y="172">выбран собеседник</text>
+    <rect x="640" y="115" width="250" height="80" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+    <text x="765" y="148">ChaCha20-Poly1305</text><text x="765" y="172">ключ сессии, счётчик</text>
+    <rect x="950" y="115" width="210" height="80" rx="10" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+    <text x="1055" y="148">UDP на endpoint</text><text x="1055" y="172">192.0.2.1:51820</text>
+  </g>
+  <line x1="270" y1="155" x2="314" y2="155" stroke="#0E1830" stroke-width="3"/><path d="M330 155 L314 147 L314 163 z" fill="#0E1830"/>
+  <line x1="580" y1="155" x2="624" y2="155" stroke="#0E1830" stroke-width="3"/><path d="M640 155 L624 147 L624 163 z" fill="#0E1830"/>
+  <line x1="890" y1="155" x2="934" y2="155" stroke="#0E1830" stroke-width="3"/><path d="M950 155 L934 147 L934 163 z" fill="#0E1830"/>
+
+  <text x="40" y="270" font-size="22" font-weight="bold" fill="#0E1830">Приём пакета данных</text>
+  <g font-size="16" fill="#0E1830" text-anchor="middle">
+    <rect x="40" y="290" width="210" height="80" rx="10" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+    <text x="145" y="323">UDP на порт</text><text x="145" y="347">51820</text>
+    <rect x="300" y="290" width="250" height="80" rx="10" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/>
+    <text x="425" y="323">тип, длина, номер</text><text x="425" y="347">сессии известны?</text>
+    <rect x="600" y="290" width="250" height="80" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+    <text x="725" y="323">код Poly1305 верен?</text><text x="725" y="347">счётчик в окне?</text>
+    <rect x="900" y="290" width="260" height="80" rx="10" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/>
+    <text x="1030" y="323">источник в allowed-ips</text><text x="1030" y="347">этого собеседника?</text>
+    <rect x="300" y="430" width="250" height="60" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+    <text x="425" y="455">нет на любом шаге:</text><text x="425" y="476">отбросить молча</text>
+    <rect x="900" y="430" width="260" height="60" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+    <text x="1030" y="465">нет: отбросить молча</text>
+    <rect x="600" y="430" width="250" height="60" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+    <text x="725" y="465">да: пакет в wg0</text>
+  </g>
+  <line x1="250" y1="330" x2="284" y2="330" stroke="#0E1830" stroke-width="3"/><path d="M300 330 L284 322 L284 338 z" fill="#0E1830"/>
+  <line x1="550" y1="330" x2="584" y2="330" stroke="#0E1830" stroke-width="3"/><path d="M600 330 L584 322 L584 338 z" fill="#0E1830"/>
+  <line x1="850" y1="330" x2="884" y2="330" stroke="#0E1830" stroke-width="3"/><path d="M900 330 L884 322 L884 338 z" fill="#0E1830"/>
+  <line x1="425" y1="370" x2="425" y2="414" stroke="#DC2626" stroke-width="3"/><path d="M425 430 L417 414 L433 414 z" fill="#DC2626"/>
+  <line x1="1030" y1="370" x2="1030" y2="414" stroke="#DC2626" stroke-width="3"/><path d="M1030 430 L1022 414 L1038 414 z" fill="#DC2626"/>
+  <line x1="960" y1="370" x2="866" y2="440" stroke="#2563EB" stroke-width="3"/><path d="M852 450 L860 434 L870 446 z" fill="#2563EB"/>
+  <line x1="725" y1="370" x2="550" y2="440" stroke="#DC2626" stroke-width="3"/><path d="M536 448 L546 433 L554 446 z" fill="#DC2626"/>
+  <text x="875" y="281" font-size="14" text-anchor="middle" fill="#1E3A8A">да: endpoint обновлён</text>
+  <line x1="875" y1="286" x2="875" y2="322" stroke="#1E3A8A" stroke-width="1.5"/>
+  <text x="600" y="560" text-anchor="middle" font-size="17" fill="#0E1830">Один протокол, без выбора алгоритмов: Curve25519, ChaCha20-Poly1305, BLAKE2s. Накладные расходы 60 байт (IPv4)</text>
+</svg>
