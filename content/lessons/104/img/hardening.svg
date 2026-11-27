@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640">
+<rect width="1200" height="640" fill="#FFFFFF"/>
+<text x="600" y="42" text-anchor="middle" font-size="30" font-weight="bold" fill="#0E1830">Модель угроз и рубежи защиты сервера</text>
+<rect x="30" y="70" width="520" height="300" rx="12" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/>
+<text x="290" y="92" text-anchor="middle" font-size="18" font-weight="bold" fill="#0E1830">модель угроз (цикл)</text>
+<text x="50" y="143" font-size="16" fill="#0E1830">1. что защищаем: данные, ключи, доступность</text>
+<text x="50" y="191" font-size="16" fill="#0E1830">2. от кого и чего: нарушители, угрозы, ошибки</text>
+<text x="50" y="239" font-size="16" fill="#0E1830">3. где войти: порты, SSH, панели, люди</text>
+<text x="50" y="287" font-size="16" fill="#0E1830">4. что будет: ущерб с учётом вероятности</text>
+<text x="50" y="335" font-size="16" fill="#0E1830">5. что делаем и как проверяем</text>
+<circle cx="880" cy="275" r="190" fill="#DBEAFE" stroke="#64748B" stroke-width="1.5"/>
+<circle cx="880" cy="275" r="150" fill="#E0E7FF" stroke="#64748B" stroke-width="1.5"/>
+<circle cx="880" cy="275" r="110" fill="#DCFCE7" stroke="#64748B" stroke-width="1.5"/>
+<circle cx="880" cy="275" r="70" fill="#FEE2E2" stroke="#64748B" stroke-width="1.5"/>
+<circle cx="880" cy="275" r="32" fill="#FEF3C7" stroke="#64748B" stroke-width="1.5"/>
+<text x="880" y="105" text-anchor="middle" font-size="14" fill="#0E1830">сеть: только нужное наружу</text>
+<text x="880" y="145" text-anchor="middle" font-size="14" fill="#0E1830">файервол: policy drop</text>
+<text x="880" y="185" text-anchor="middle" font-size="14" fill="#0E1830">хост: SSH, обновления</text>
+<text x="880" y="225" text-anchor="middle" font-size="14" fill="#0E1830">службы: свои права</text>
+<text x="880" y="280" text-anchor="middle" font-size="14" fill="#0E1830">данные</text>
+<rect x="30" y="480" width="1140" height="130" rx="10" fill="#F3F4F6" stroke="#64748B" stroke-width="2"/>
+<text x="600" y="512" text-anchor="middle" font-size="18" font-weight="bold" fill="#0E1830">Принципы (Олифер, с. 816-821)</text>
+<text x="600" y="545" text-anchor="middle" font-size="16" fill="#0E1830">сверху вниз; защита как процесс; эшелонированная защита; сбалансированная - по слабому звену;</text>
+<text x="600" y="572" text-anchor="middle" font-size="16" fill="#0E1830">компромисс: затраты против снижения ущерба; средства законодательные, административные, процедурные, технические</text>
+</svg>
