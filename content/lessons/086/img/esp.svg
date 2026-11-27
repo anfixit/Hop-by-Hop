@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560">
+  <rect width="1200" height="560" fill="#FFFFFF"/>
+  <text x="600" y="42" text-anchor="middle" font-size="30" font-weight="bold" fill="#0E1830">Пакет в режимах ESP</text>
+  <g font-size="16" fill="#0E1830" text-anchor="middle">
+    <text x="40" y="100" text-anchor="start" font-size="20" font-weight="bold">Исходный пакет</text>
+    <rect x="40" y="115" width="200" height="50" fill="#E2E8F0" stroke="#64748B"/><text x="140" y="146">IP: 10.1.0.10 -> 10.2.0.10</text>
+    <rect x="240" y="115" width="140" height="50" fill="#DBEAFE" stroke="#64748B"/><text x="310" y="146">TCP / ICMP</text>
+    <rect x="380" y="115" width="220" height="50" fill="#DBEAFE" stroke="#64748B"/><text x="490" y="146">данные</text>
+
+    <text x="40" y="230" text-anchor="start" font-size="20" font-weight="bold">Транспортный режим (хост-хост): +36 байт в опыте</text>
+    <rect x="40" y="245" width="200" height="50" fill="#E2E8F0" stroke="#64748B"/><text x="140" y="268">IP исходный</text><text x="140" y="287" font-size="13">(в опыте 192.0.2.1 -> .2)</text>
+    <rect x="240" y="245" width="130" height="50" fill="#FEF9C3" stroke="#CA8A04"/><text x="305" y="268">ESP: SPI, номер</text><text x="305" y="287">+ IV</text>
+    <rect x="370" y="245" width="140" height="50" fill="#DCFCE7" stroke="#16A34A"/><text x="440" y="276">TCP</text>
+    <rect x="510" y="245" width="220" height="50" fill="#DCFCE7" stroke="#16A34A"/><text x="620" y="276">данные</text>
+    <rect x="730" y="245" width="130" height="50" fill="#DCFCE7" stroke="#16A34A"/><text x="795" y="276">концевик</text>
+    <rect x="860" y="245" width="90" height="50" fill="#FEF9C3" stroke="#CA8A04"/><text x="905" y="276">ICV</text>
+
+    <text x="40" y="370" text-anchor="start" font-size="20" font-weight="bold">Туннельный режим (шлюз-шлюз): +56 байт в опыте</text>
+    <rect x="40" y="385" width="200" height="50" fill="#E2E8F0" stroke="#64748B"/><text x="140" y="408">IP новый:</text><text x="140" y="427">192.0.2.1 -> 192.0.2.2</text>
+    <rect x="240" y="385" width="130" height="50" fill="#FEF9C3" stroke="#CA8A04"/><text x="305" y="408">ESP: SPI, номер</text><text x="305" y="427">+ IV</text>
+    <rect x="370" y="385" width="170" height="50" fill="#DCFCE7" stroke="#16A34A"/><text x="455" y="408">IP исходный:</text><text x="455" y="427">10.1.0.10 -> 10.2.0.10</text>
+    <rect x="540" y="385" width="110" height="50" fill="#DCFCE7" stroke="#16A34A"/><text x="595" y="416">TCP</text>
+    <rect x="650" y="385" width="160" height="50" fill="#DCFCE7" stroke="#16A34A"/><text x="730" y="416">данные</text>
+    <rect x="810" y="385" width="120" height="50" fill="#DCFCE7" stroke="#16A34A"/><text x="870" y="416">концевик</text>
+    <rect x="930" y="385" width="90" height="50" fill="#FEF9C3" stroke="#CA8A04"/><text x="975" y="416">ICV</text>
+  </g>
+  <g font-size="17" fill="#0E1830">
+    <rect x="40" y="480" width="20" height="20" fill="#DCFCE7" stroke="#16A34A"/><text x="70" y="496">зашифровано (AES-GCM)</text>
+    <rect x="330" y="480" width="20" height="20" fill="#FEF9C3" stroke="#CA8A04"/><text x="360" y="496">открыто; SPI и номер под проверкой, IV - часть nonce</text>
+    <rect x="880" y="480" width="20" height="20" fill="#E2E8F0" stroke="#64748B"/><text x="910" y="496">открытый IP-заголовок</text>
+  </g>
+  <text x="600" y="540" text-anchor="middle" font-size="16" fill="#0E1830">Получатель: SA по SPI, номер по окну, расшифровка с проверкой ICV (одна операция AEAD), сдвиг окна</text>
+</svg>
