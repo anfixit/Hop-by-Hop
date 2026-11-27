@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660">
+  <rect width="1200" height="660" fill="#FFFFFF"/>
+  <text x="600" y="42" text-anchor="middle" font-size="30" font-weight="bold" fill="#0E1830">Пакетный туннель и прокси потоков</text>
+
+  <text x="40" y="95" font-size="22" font-weight="bold" fill="#0E1830">Туннель: пакет клиента едет внутри другого пакета</text>
+  <rect x="40" y="115" width="180" height="70" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+  <text x="130" y="147" text-anchor="middle" font-size="19" fill="#0E1830">Клиент</text>
+  <text x="130" y="171" text-anchor="middle" font-size="14" fill="#0E1830">маршрут в ipip0</text>
+  <rect x="510" y="115" width="180" height="70" rx="10" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/>
+  <text x="600" y="147" text-anchor="middle" font-size="19" fill="#0E1830">Шлюз</text>
+  <text x="600" y="171" text-anchor="middle" font-size="14" fill="#0E1830">распаковывает пакет</text>
+  <rect x="980" y="115" width="180" height="70" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+  <text x="1070" y="147" text-anchor="middle" font-size="19" fill="#0E1830">Сервер</text>
+  <text x="1070" y="171" text-anchor="middle" font-size="14" fill="#0E1830">видит 10.99.0.2</text>
+  <line x1="220" y1="150" x2="494" y2="150" stroke="#0E1830" stroke-width="3"/><path d="M510 150 L494 142 L494 158 z" fill="#0E1830"/>
+  <line x1="690" y1="150" x2="964" y2="150" stroke="#0E1830" stroke-width="3"/><path d="M980 150 L964 142 L964 158 z" fill="#0E1830"/>
+  <rect x="230" y="200" width="270" height="34" rx="4" fill="#E2E8F0"/>
+  <text x="365" y="223" text-anchor="middle" font-size="15" fill="#0E1830">IP 192.0.2.10 -> 192.0.2.1</text>
+  <rect x="250" y="236" width="250" height="34" rx="4" fill="#DBEAFE"/>
+  <text x="375" y="259" text-anchor="middle" font-size="15" fill="#0E1830">IP 10.99.0.2 -> сервер, TTL 64</text>
+  <rect x="270" y="272" width="230" height="34" rx="4" fill="#DBEAFE"/>
+  <text x="385" y="295" text-anchor="middle" font-size="15" fill="#0E1830">TCP / UDP / ICMP клиента</text>
+  <rect x="700" y="236" width="270" height="34" rx="4" fill="#DBEAFE"/>
+  <text x="835" y="259" text-anchor="middle" font-size="15" fill="#0E1830">тот же пакет, TTL 63</text>
+  <rect x="700" y="272" width="270" height="34" rx="4" fill="#DBEAFE"/>
+  <text x="835" y="295" text-anchor="middle" font-size="15" fill="#0E1830">TCP клиента, MSS 1440</text>
+
+  <text x="40" y="385" font-size="22" font-weight="bold" fill="#0E1830">Прокси: соединение клиента заканчивается на прокси</text>
+  <rect x="40" y="405" width="180" height="70" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+  <text x="130" y="437" text-anchor="middle" font-size="19" fill="#0E1830">Клиент</text>
+  <text x="130" y="461" text-anchor="middle" font-size="14" fill="#0E1830">настройка приложения</text>
+  <rect x="510" y="405" width="180" height="70" rx="10" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/>
+  <text x="600" y="437" text-anchor="middle" font-size="19" fill="#0E1830">Прокси</text>
+  <text x="600" y="461" text-anchor="middle" font-size="14" fill="#0E1830">перекладывает байты</text>
+  <rect x="980" y="405" width="180" height="70" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+  <text x="1070" y="437" text-anchor="middle" font-size="19" fill="#0E1830">Сервер</text>
+  <text x="1070" y="461" text-anchor="middle" font-size="14" fill="#0E1830">видит адрес прокси</text>
+  <line x1="220" y1="440" x2="494" y2="440" stroke="#0E1830" stroke-width="3"/><path d="M510 440 L494 432 L494 448 z" fill="#0E1830"/>
+  <line x1="690" y1="440" x2="964" y2="440" stroke="#0E1830" stroke-width="3"/><path d="M980 440 L964 432 L964 448 z" fill="#0E1830"/>
+  <rect x="230" y="490" width="270" height="34" rx="4" fill="#DBEAFE"/>
+  <text x="365" y="513" text-anchor="middle" font-size="15" fill="#0E1830">TCP-соединение 1: к порту 1080</text>
+  <rect x="230" y="526" width="270" height="34" rx="4" fill="#FEF9C3"/>
+  <text x="365" y="549" text-anchor="middle" font-size="15" fill="#0E1830">байты: "куда" + данные</text>
+  <rect x="700" y="490" width="270" height="34" rx="4" fill="#DCFCE7"/>
+  <text x="835" y="513" text-anchor="middle" font-size="15" fill="#0E1830">TCP-соединение 2: от прокси</text>
+  <rect x="700" y="526" width="270" height="34" rx="4" fill="#FEF9C3"/>
+  <text x="835" y="549" text-anchor="middle" font-size="15" fill="#0E1830">только данные, TTL 64, MSS 1460</text>
+  <text x="600" y="610" text-anchor="middle" font-size="17" fill="#0E1830">Туннель: WireGuard, IPsec (туннельный режим), GRE, IPIP. Прокси: SOCKS5, CONNECT, Shadowsocks, VLESS, Trojan</text>
+  <text x="600" y="640" text-anchor="middle" font-size="16" fill="#991B1B">ping через прокси не передать: только TCP-потоки (и у части протоколов UDP) к хосту и порту</text>
+</svg>
