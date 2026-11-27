@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+<rect width="1200" height="600" fill="#FFFFFF"/>
+<text x="600" y="42" text-anchor="middle" font-size="30" font-weight="bold" fill="#0E1830">Путь запроса https://www.site.example/</text>
+<rect x="30" y="90" width="190" height="90" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+<text x="125.0" y="129.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#0E1830">компьютер</text>
+<text x="125.0" y="151.0" text-anchor="middle" font-size="15" fill="#0E1830">192.168.1.10</text>
+<rect x="290" y="90" width="210" height="90" rx="10" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/>
+<text x="395.0" y="118.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#0E1830">домашний роутер</text>
+<text x="395.0" y="140.0" text-anchor="middle" font-size="15" fill="#0E1830">LAN .1 / WAN 192.0.2.2</text>
+<text x="395.0" y="162.0" text-anchor="middle" font-size="15" fill="#0E1830">NAT</text>
+<rect x="570" y="90" width="210" height="90" rx="10" fill="#F3F4F6" stroke="#64748B" stroke-width="2"/>
+<text x="675.0" y="129.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#0E1830">провайдер</text>
+<text x="675.0" y="151.0" text-anchor="middle" font-size="15" fill="#0E1830">192.0.2.1</text>
+<rect x="860" y="60" width="300" height="70" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+<text x="1010.0" y="100.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#0E1830">DNS-сервер 198.51.100.53</text>
+<rect x="860" y="150" width="300" height="70" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+<text x="1010.0" y="179.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#0E1830">сайт 203.0.113.80:443</text>
+<text x="1010.0" y="201.0" text-anchor="middle" font-size="15" fill="#0E1830">nginx, TLS 1.3, HTTP/2</text>
+<line x1="220" y1="135" x2="290" y2="135" stroke="#64748B" stroke-width="2.5"/>
+<line x1="500" y1="135" x2="570" y2="135" stroke="#64748B" stroke-width="2.5"/>
+<line x1="780" y1="120" x2="860" y2="95" stroke="#64748B" stroke-width="2.5"/>
+<line x1="780" y1="150" x2="860" y2="185" stroke="#64748B" stroke-width="2.5"/>
+<text x="60" y="270" font-size="17" fill="#0E1830">1. маршрут: не наша сеть -> шлюз 192.168.1.1; ARP: MAC шлюза (нужен уже для DNS)</text>
+<text x="60" y="306" font-size="17" fill="#0E1830">2. DNS через шлюз: A и AAAA www.site.example -> 203.0.113.80 (UDP 53)</text>
+<text x="60" y="342" font-size="17" fill="#0E1830">3. TCP: SYN, SYN-ACK, ACK к порту 443</text>
+<text x="60" y="378" font-size="17" fill="#0E1830">4. на всём пути: TTL 64 -> 62, NAT: адрес 192.168.1.10 -> 192.0.2.2</text>
+<text x="60" y="414" font-size="17" fill="#0E1830">5. TLS 1.3: ClientHello (SNI, ALPN h2 и http/1.1), ServerHello, дальше зашифровано</text>
+<text x="60" y="450" font-size="17" fill="#0E1830">6. HTTP/2 внутри TLS: GET / -> 200 OK</text>
+<text x="60" y="486" font-size="17" fill="#0E1830">7. ответ обратно через NAT; FIN с обеих сторон</text>
+<rect x="30" y="530" width="1140" height="56" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+<text x="600" y="565" text-anchor="middle" font-size="16" fill="#0E1830">видно: владельцу сети - всё незашифрованное; провайдеру - адреса, объёмы, SNI; сайту - содержимое и адрес роутера</text>
+</svg>
