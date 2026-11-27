@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640">
+<rect width="1200" height="640" fill="#FFFFFF"/>
+<text x="600" y="42" text-anchor="middle" font-size="30" font-weight="bold" fill="#0E1830">sing-box: вход, правила, группы, выходы</text>
+<rect x="30" y="250" width="200" height="110" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+<text x="130.0" y="287.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">inbound mixed</text>
+<text x="130.0" y="311.0" text-anchor="middle" font-size="16" fill="#0E1830">127.0.0.1:2080</text>
+<text x="130.0" y="335.0" text-anchor="middle" font-size="16" fill="#0E1830">SOCKS и HTTP</text>
+<rect x="300" y="80" width="330" height="420" rx="10" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/>
+<text x="465.0" y="200.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">route.rules по порядку</text>
+<text x="465.0" y="224.0" text-anchor="middle" font-size="16" fill="#0E1830"></text>
+<text x="465.0" y="248.0" text-anchor="middle" font-size="16" fill="#0E1830">0: sniff (имя из Host, SNI)</text>
+<text x="465.0" y="272.0" text-anchor="middle" font-size="16" fill="#0E1830">  неитоговое - дальше</text>
+<text x="465.0" y="296.0" text-anchor="middle" font-size="16" fill="#0E1830">1: corp.test и поддомены - reject</text>
+<text x="465.0" y="320.0" text-anchor="middle" font-size="16" fill="#0E1830">2: site.test - select</text>
+<text x="465.0" y="344.0" text-anchor="middle" font-size="16" fill="#0E1830"></text>
+<text x="465.0" y="368.0" text-anchor="middle" font-size="16" fill="#0E1830">ни одно не подошло:</text>
+<text x="465.0" y="392.0" text-anchor="middle" font-size="16" fill="#0E1830">final - auto</text>
+<line x1="230" y1="305" x2="300" y2="305" stroke="#0E1830" stroke-width="2.5"/>
+<polygon points="300.0,305.0 286.0,298.0 286.0,312.0" fill="#0E1830"/>
+<rect x="720" y="90" width="200" height="110" rx="10" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="820.0" y="127.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">selector</text>
+<text x="820.0" y="151.0" text-anchor="middle" font-size="16" fill="#0E1830">select</text>
+<text x="820.0" y="175.0" text-anchor="middle" font-size="16" fill="#0E1830">выбор вручную</text>
+<rect x="720" y="300" width="200" height="110" rx="10" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="820.0" y="337.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">urltest</text>
+<text x="820.0" y="361.0" text-anchor="middle" font-size="16" fill="#0E1830">auto</text>
+<text x="820.0" y="385.0" text-anchor="middle" font-size="16" fill="#0E1830">быстрый, с порогом</text>
+<rect x="980" y="70" width="190" height="60" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+<text x="1075.0" y="106.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">proxy-a</text>
+<rect x="980" y="190" width="190" height="60" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+<text x="1075.0" y="226.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">proxy-b</text>
+<rect x="980" y="310" width="190" height="60" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+<text x="1075.0" y="346.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">direct</text>
+<rect x="720" y="440" width="200" height="60" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+<text x="820.0" y="476.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">действие reject</text>
+<line x1="630" y1="190" x2="720" y2="150" stroke="#0E1830" stroke-width="2.5"/>
+<polygon points="720.0,150.0 704.4,149.3 710.0,162.1" fill="#0E1830"/>
+<line x1="630" y1="355" x2="720" y2="355" stroke="#0E1830" stroke-width="2.5"/>
+<polygon points="720.0,355.0 706.0,348.0 706.0,362.0" fill="#0E1830"/>
+<line x1="630" y1="440" x2="720" y2="470" stroke="#0E1830" stroke-width="2.5"/>
+<polygon points="720.0,470.0 708.9,458.9 704.5,472.2" fill="#0E1830"/>
+<line x1="920" y1="130" x2="980" y2="100" stroke="#0E1830" stroke-width="2.5"/>
+<polygon points="980.0,100.0 964.3,100.0 970.6,112.5" fill="#0E1830"/>
+<line x1="920" y1="150" x2="980" y2="220" stroke="#0E1830" stroke-width="2.5"/>
+<polygon points="980.0,220.0 976.2,204.8 965.6,213.9" fill="#0E1830"/>
+<line x1="920" y1="170" x2="980" y2="330" stroke="#0E1830" stroke-width="2.5"/>
+<polygon points="980.0,330.0 981.6,314.4 968.5,319.3" fill="#0E1830"/>
+<line x1="920" y1="340" x2="980" y2="110" stroke="#0E1830" stroke-width="2.5"/>
+<polygon points="980.0,110.0 969.7,121.8 983.2,125.3" fill="#0E1830"/>
+<line x1="920" y1="365" x2="980" y2="230" stroke="#0E1830" stroke-width="2.5"/>
+<polygon points="980.0,230.0 967.9,240.0 980.7,245.6" fill="#0E1830"/>
+<rect x="30" y="540" width="1140" height="80" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+<text x="600" y="572" text-anchor="middle" font-size="17" font-weight="bold" fill="#991B1B">Управление - тоже вход</text>
+<text x="600" y="600" text-anchor="middle" font-size="15" fill="#0E1830">Clash API (смена выхода, список соединений) и локальные входы - только на 127.0.0.1, API - с ключом</text>
+</svg>
