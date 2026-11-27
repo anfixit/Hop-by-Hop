@@ -1,0 +1,135 @@
+id: 99
+title: "OpenWrt: procd, netifd, ubus, UCI, LuCI"
+status: published
+summary: >
+  Как устроена OpenWrt: procd как PID 1 и перезапуск служб, шина ubus с
+  объектами и методами, настройки UCI в /etc/config (set, commit,
+  reload_config), netifd с устройствами и логическими интерфейсами, LuCI через
+  uhttpd, /ubus и rpcd с сессиями и ACL; apk в 25.12. На практике - контейнер
+  OpenWrt 25.12: перезапуск dropbear, смена адреса LAN через UCI, вызовы ubus и
+  вход в rpcd с пустым паролем.
+
+quiz:
+  - q: Что делает procd в OpenWrt?
+    options:
+      - Хранит настройки в /etc/config
+      - Как PID 1 следит за службами
+      - Настраивает адреса
+      - Показывает веб-интерфейс LuCI
+    answer: 1
+    explain: >
+      procd - первый процесс: запускает службы по скриптам /etc/init.d и с
+      параметром respawn перезапускает упавшие, как dropbear в опыте.
+
+  - q: Почему после uci set адрес на br-lan не изменился?
+    options:
+      - uci set работает только после перезагрузки
+      - Адрес меняют только через LuCI
+      - netifd запрещает менять адрес LAN
+      - Изменение не записано и не применено
+    answer: 3
+    explain: >
+      uci set копит изменения в /tmp/.uci (их видно в uci changes), но netifd
+      никто не просил перечитать настройки. reload_config сообщает procd об
+      изменении, и тот перезагружает подписанные службы; uci commit записывает
+      изменения в /etc/config, чтобы они пережили перезагрузку роутера.
+
+  - q: Что такое ubus?
+    options:
+      - Шина сообщений с методами
+      - Формат файлов настроек OpenWrt
+      - Менеджер пакетов
+      - Демон сетевых интерфейсов OpenWrt
+    answer: 0
+    explain: >
+      Программы регистрируют на ubus объекты с методами и вызывают их, ответы
+      приходят в JSON; например, ubus call system board.
+
+  - q: Чем interface отличается от device в netifd?
+    options:
+      - Одно и то же, разные имена
+      - device - это настройка в LuCI для VLAN
+      - interface логический, поверх device
+      - interface бывает только беспроводным
+    answer: 2
+    explain: >
+      device - устройство Linux (eth0, br-lan), interface - логический
+      интерфейс OpenWrt (lan, wan) с протоколом и адресами поверх него.
+
+  - q: Как LuCI выполняет действия на роутере?
+    options:
+      - Ходит на роутер по SSH
+      - Вызывает ubus через uhttpd
+      - Правит /etc/config напрямую
+      - Посылает команды по SNMP v3
+    answer: 1
+    explain: >
+      Страницы LuCI в браузере отправляют JSON-RPC на /ubus; uhttpd спрашивает у
+      rpcd, разрешён ли вызов этой сессии, и сам вызывает метод на ubus.
+
+  - q: Что получил вызов system board через /ubus без сессии?
+    options:
+      - Описание системы
+      - Ошибку Access denied
+      - Код 6 и пустой ответ
+      - Перенаправление на вход
+    answer: 1
+    explain: >
+      Без сессии доступно только то, что разрешено группе unauthenticated;
+      после входа тот же вызов ответил.
+
+  - q: Что показал вход в rpcd с пустым паролем у свежей OpenWrt?
+    options:
+      - Вход запрещён без пароля
+      - Сессию только на чтение данных
+      - Ошибку Access denied
+      - Полную сессию администратора
+    answer: 3
+    explain: >
+      У root в свежей системе нет пароля, и вход дал сессию с теми же правами,
+      что у администратора; после установки пароля пустой отклонён.
+
+  - q: Какой менеджер пакетов в OpenWrt 25.12?
+    options:
+      - opkg, как раньше
+      - apt из Debian
+      - apk из Alpine
+      - dnf из Fedora
+    answer: 2
+    explain: >
+      В OpenWrt 25.12 opkg заменён на apk (apk-tools из Alpine, но пакеты свои,
+      OpenWrt).
+
+open_questions:
+  - q: Как в OpenWrt изменить адрес LAN через UCI и какие программы участвуют в том, чтобы изменение вступило в силу?
+    reference: >
+      Настройки лежат в /etc/config/network. uci set network.lan.ipaddr меняет
+      значение, но пока это только накопленное изменение в /tmp/.uci (uci
+      changes): его видят программы, читающие UCI, но netifd сам об этом не
+      знает, а после перезагрузки роутера оно пропадёт. uci commit network
+      записывает его в /etc/config, чтобы оно пережило перезагрузку;
+      reload_config сообщает procd об изменённом файле, procd перезагружает
+      подписанные на него службы, и netifd перечитывает network и меняет адрес
+      на br-lan. Новое состояние интерфейса netifd
+      публикует через ubus (network.interface.lan status), откуда его видят
+      LuCI и скрипты.
+    key_points:
+      - uci set копит изменения
+      - uci commit записывает в файл
+      - reload_config сообщает procd
+      - netifd применяет и сообщает через ubus
+
+  - q: Как LuCI связан с ubus и rpcd и почему свежая OpenWrt требует внимания к паролю?
+    reference: >
+      LuCI работает в браузере и отправляет JSON-RPC на путь /ubus веб-сервера
+      uhttpd; uhttpd спрашивает у rpcd, разрешён ли вызов этой сессии (её права,
+      ACL), и сам вызывает метод на ubus. Сессию даёт session login с паролем пользователя
+      из /etc/config/rpcd (у root - его системный пароль). В свежей OpenWrt у root нет пароля, поэтому любой в
+      локальной сети получает полную сессию; сразу задают пароль root (ключи
+      SSH - дополнительно, LuCI без пароля всё равно пустит), не открывают LuCI
+      и SSH в WAN, используют HTTPS.
+    key_points:
+      - JSON-RPC на /ubus
+      - rpcd проверяет права сессии
+      - у root нет пароля
+      - пароль сразу, не открывать в WAN

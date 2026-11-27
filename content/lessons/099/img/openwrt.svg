@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660">
+<rect width="1200" height="660" fill="#FFFFFF"/>
+<text x="600" y="42" text-anchor="middle" font-size="30" font-weight="bold" fill="#0E1830">Как устроена OpenWrt</text>
+<rect x="30" y="80" width="250" height="90" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+<text x="155.0" y="119.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">браузер: LuCI</text>
+<text x="155.0" y="143.0" text-anchor="middle" font-size="16" fill="#0E1830">страницы на JavaScript</text>
+<rect x="30" y="230" width="250" height="100" rx="10" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/>
+<text x="155.0" y="274.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">uhttpd</text>
+<text x="155.0" y="298.0" text-anchor="middle" font-size="16" fill="#0E1830">POST /ubus, сам зовёт ubus</text>
+<rect x="30" y="390" width="250" height="100" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+<text x="155.0" y="422.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">rpcd</text>
+<text x="155.0" y="446.0" text-anchor="middle" font-size="16" fill="#0E1830">служба на ubus: session,</text>
+<text x="155.0" y="470.0" text-anchor="middle" font-size="16" fill="#0E1830">uci, file, luci; права</text>
+<rect x="340" y="300" width="520" height="56" rx="28" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="600" y="335" text-anchor="middle" font-size="18" font-weight="bold" fill="#0E1830">ubus (ubusd): объекты, методы, JSON</text>
+<rect x="380" y="90" width="200" height="110" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+<text x="480.0" y="127.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">procd</text>
+<text x="480.0" y="151.0" text-anchor="middle" font-size="16" fill="#0E1830">PID 1, службы,</text>
+<text x="480.0" y="175.0" text-anchor="middle" font-size="16" fill="#0E1830">respawn</text>
+<rect x="620" y="90" width="200" height="110" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+<text x="720.0" y="127.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">netifd</text>
+<text x="720.0" y="151.0" text-anchor="middle" font-size="16" fill="#0E1830">интерфейсы lan, wan,</text>
+<text x="720.0" y="175.0" text-anchor="middle" font-size="16" fill="#0E1830">протоколы</text>
+<rect x="900" y="90" width="270" height="110" rx="10" fill="#F3F4F6" stroke="#64748B" stroke-width="2"/>
+<text x="1035.0" y="127.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">UCI: /etc/config</text>
+<text x="1035.0" y="151.0" text-anchor="middle" font-size="16" fill="#0E1830">network, firewall, dhcp...</text>
+<text x="1035.0" y="175.0" text-anchor="middle" font-size="16" fill="#0E1830">uci set / commit</text>
+<rect x="400" y="450" width="400" height="90" rx="10" fill="#F3F4F6" stroke="#64748B" stroke-width="2"/>
+<text x="600.0" y="489.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0E1830">службы: dnsmasq, uhttpd,</text>
+<text x="600.0" y="513.0" text-anchor="middle" font-size="16" fill="#0E1830">dropbear, odhcpd...</text>
+<line x1="155" y1="170" x2="155" y2="230" stroke="#64748B" stroke-width="2.5"/>
+<line x1="280" y1="420" x2="360" y2="350" stroke="#64748B" stroke-width="2.5"/><line x1="155" y1="330" x2="155" y2="390" stroke-opacity="0" stroke="#64748B" stroke-width="2.5"/>
+<line x1="280" y1="280" x2="340" y2="320" stroke="#64748B" stroke-width="2.5"/>
+<line x1="480" y1="200" x2="480" y2="300" stroke="#64748B" stroke-width="2.5"/>
+<line x1="720" y1="200" x2="720" y2="300" stroke="#64748B" stroke-width="2.5"/>
+<line x1="480" y1="200" x2="520" y2="450" stroke="#16A34A" stroke-width="2"/><line x1="600" y1="356" x2="600" y2="450" stroke="#64748B" stroke-width="2.5"/>
+<line x1="900" y1="145" x2="820" y2="145" stroke="#64748B" stroke-width="2.5"/>
+<line x1="1035" y1="200" x2="1035" y2="250" stroke="#64748B" stroke-width="2.5"/>
+<line x1="1035" y1="250" x2="860" y2="320" stroke="#64748B" stroke-width="2.5"/>
+<text x="1040" y="240" text-anchor="middle" font-size="14" fill="#475569">reload_config</text>
+<rect x="30" y="570" width="1140" height="70" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+<text x="600" y="600" text-anchor="middle" font-size="17" font-weight="bold" fill="#991B1B">У свежей OpenWrt у root нет пароля</text>
+<text x="600" y="625" text-anchor="middle" font-size="15" fill="#0E1830">сессия rpcd с пустым паролем - полный доступ; задать пароль сразу, LuCI и SSH не открывать в WAN</text>
+</svg>
