@@ -108,8 +108,8 @@ sudo ip -n hbh-a link set eth0 up
 sudo ip -n hbh-b link set eth0 up
 echo -n 'after connecting a veth pair:  '
 sudo ip netns exec hbh-b ping -c 1 -W 1 192.0.2.1 | grep -oE '1 received'
-echo -n 'hbh-b -> 1.1.1.1 (no default route): '
-sudo ip netns exec hbh-b ping -c 1 -W 1 1.1.1.1 2>&1 | tail -1
+echo -n 'hbh-b -> 203.0.113.1 (no default route): '
+sudo ip netns exec hbh-b ping -c 1 -W 1 203.0.113.1 2>&1 | tail -1
 echo '--- cleanup'
 for n in hbh-a hbh-b; do
   sudo ip netns pids $n 2>/dev/null | xargs -r sudo kill
@@ -148,7 +148,7 @@ an unnamed namespace (unshare): lo DOWN
 --- 6. isolation: no link - no network
 hbh-b -> 192.0.2.1: ping: connect: Network is unreachable
 after connecting a veth pair:  1 received
-hbh-b -> 1.1.1.1 (no default route): ping: connect: Network is unreachable
+hbh-b -> 203.0.113.1 (no default route): ping: connect: Network is unreachable
 --- cleanup
 0
 ```
@@ -165,7 +165,7 @@ hbh-b -> 1.1.1.1 (no default route): ping: connect: Network is unreachable
 
 **Шаг 5: процессы.** `ip netns identify` по номеру процесса нашёл его пространство - `hbh-a`. У процесса `sleep` номер пространства `4026532412`, у самого скрипта - `4026531840`, это начальное пространство (номер зависит от системы: в WSL2 был `4026531833`). В `hbh-a` работают два процесса: наш сервер из шага 3 и `sleep`. А `unshare --net` создал безымянное пространство, в котором, как и положено новому, только выключенный `lo`.
 
-**Шаг 6: нет связи - нет сети.** Из `hbh-b` до `192.0.2.1` - `Network is unreachable`: в пространстве нет ни одного маршрута туда. После того как мы соединили пространства парой veth и дали адреса, ping проходит. Но до `1.1.1.1` по-прежнему `Network is unreachable`: маршрута по умолчанию нет, и программа в `hbh-b` может говорить только с `hbh-a`, а в интернет её пакеты сами не уйдут.
+**Шаг 6: нет связи - нет сети.** Из `hbh-b` до `192.0.2.1` - `Network is unreachable`: в пространстве нет ни одного маршрута туда. После того как мы соединили пространства парой veth и дали адреса, ping проходит. Но до `203.0.113.1` по-прежнему `Network is unreachable`: маршрута по умолчанию нет, и программа в `hbh-b` может говорить только с `hbh-a`, а в интернет её пакеты сами не уйдут.
 
 В конце `0`: пространства имён удалены.
 

@@ -29,7 +29,7 @@
     <text x="40" y="415">"сплошной шифр" на 8443</text>
     <text x="285" y="415">например 9c b7 52 ec ...</text>
     <text x="560" y="405">высокая энтропия, около трети</text><text x="560" y="428">печатаемых, ~4 единичных бита</text>
-    <text x="890" y="405" font-weight="bold">Unknown (nDPI 4.2);</text><text x="890" y="428" font-weight="bold">в nDPI 4.8 - отдельный риск</text>
+    <text x="890" y="405" font-weight="bold">Unknown (nDPI 4.2);</text><text x="890" y="428" font-weight="bold">в nDPI 4.8+ - риск (если включён)</text>
   </g>
   <rect x="30" y="490" width="1140" height="100" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
   <text x="600" y="525" text-anchor="middle" font-size="18" fill="#991B1B" font-weight="bold">Видно всегда: адреса концов соединения, объёмы, размеры и время</text>

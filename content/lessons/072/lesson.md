@@ -48,7 +48,7 @@ for c in python3 openssl; do
   command -v "$c" >/dev/null || { echo "нужны python3, python3-cryptography и openssl: sudo apt install python3 python3-cryptography openssl"; exit 1; }
 done
 python3 -c 'import cryptography' 2>/dev/null || { echo "нужен модуль: sudo apt install python3-cryptography"; exit 1; }
-openssl version | grep -q '^OpenSSL 3' || { echo "нужен OpenSSL 3 (Ubuntu 22.04 или новее)"; exit 1; }
+openssl version | grep -qE '^OpenSSL [3-9]' || { echo "нужен OpenSSL 3 или новее (Ubuntu 22.04 или новее)"; exit 1; }
 d=$(mktemp -d); cd "$d" || exit 1
 echo '--- 1. public key sizes for about 128-bit security'
 openssl genpkey -algorithm X25519 -out x.key

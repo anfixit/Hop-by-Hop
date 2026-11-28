@@ -21,7 +21,7 @@
     <rect x="360" y="202" width="240" height="56" fill="#DCFCE7" stroke="#15803D"/><text x="480" y="227">Protocol</text><text x="480" y="247" font-size="13" fill="#475569">1 ICMP, 6 TCP, 17 UDP</text>
     <rect x="600" y="202" width="480" height="56" fill="#FEE2E2" stroke="#B91C1C"/><text x="840" y="227">Header Checksum</text><text x="840" y="247" font-size="13" fill="#475569">только заголовок, пересчёт на каждом шаге</text>
     <!-- строка 4-5 -->
-    <rect x="120" y="258" width="960" height="50" fill="#E2E8F0" stroke="#64748B"/><text x="600" y="289">Source Address - 32 бита, адрес отправителя (никем не проверяется)</text>
+    <rect x="120" y="258" width="960" height="50" fill="#E2E8F0" stroke="#64748B"/><text x="600" y="289">Source Address - 32 бита, адрес отправителя (протокол IP его не проверяет)</text>
     <rect x="120" y="308" width="960" height="50" fill="#E2E8F0" stroke="#64748B"/><text x="600" y="339">Destination Address - 32 бита, адрес получателя</text>
     <rect x="120" y="358" width="960" height="44" fill="#F8FAFC" stroke="#94A3B8" stroke-dasharray="6 4"/><text x="600" y="386">Options - 0-40 байт, почти не используются</text>
   </g>

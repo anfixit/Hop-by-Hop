@@ -149,7 +149,7 @@ docker0  enp0s3  lo
 **Какой драйвер обслуживает карту:**
 
 ```
-ethtool -i enp0s3 | head -3
+ethtool -i enp0s3 | grep -E '^(driver|version|bus-info):'
 ```
 
 ```

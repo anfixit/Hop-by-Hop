@@ -46,7 +46,7 @@ HTTP/2 убрал блокировку очереди на уровне HTTP, н
 Создай файл `h2.sh` и запусти `bash h2.sh`:
 ```
 set -u
-NGHTTPD=$(command -v nghttpd || ls /opt/hbh-http/usr/sbin/nghttpd 2>/dev/null)
+NGHTTPD=$(command -v nghttpd || ls /usr/sbin/nghttpd 2>/dev/null)
 for c in "$NGHTTPD" nghttp h2load curl openssl; do
   [ -n "$c" ] && command -v "$c" >/dev/null || { echo "нужны nghttp2 и curl: sudo apt install nghttp2-server nghttp2-client curl openssl"; exit 1; }
 done
